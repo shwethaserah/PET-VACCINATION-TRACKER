@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PawTrack — Login</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: #3d2b1f;
+            font-family: 'DM Sans', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .card {
+            background: #fdf6ec;
+            border-radius: 24px;
+            padding: 3rem 2.5rem;
+            width: 100%;
+            max-width: 400px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            text-align: center;
+        }
+        
+        .logo {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: #3d2b1f;
+            margin-bottom: 0.3rem;
+        }
+        
+        p {
+            color: #b0957e;
+            margin-bottom: 2rem;
+            font-size: 0.95rem;
+        }
+        
+        .alert {
+            background: #ffe0e0;
+            color: #c0392b;
+            padding: 0.8rem;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+        
+        label {
+            display: block;
+            text-align: left;
+            font-size: 0.8rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #e8723a;
+            margin-bottom: 0.4rem;
+        }
+        
+        input {
+            width: 100%;
+            padding: 0.85rem 1rem;
+            border: 2px solid #f0e6d8;
+            border-radius: 10px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 1rem;
+            color: #3d2b1f;
+            background: white;
+            outline: none;
+            margin-bottom: 1.2rem;
+            transition: border 0.2s;
+        }
+        
+        input:focus {
+            border-color: #e8723a;
+        }
+        
+        button {
+            width: 100%;
+            background: #e8723a;
+            color: white;
+            border: none;
+            padding: 1rem;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-family: 'DM Sans', sans-serif;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        
+        button:hover {
+            background: #cf5e2a;
+        }
+        
+        .link {
+            margin-top: 1.5rem;
+            font-size: 0.9rem;
+            color: #7a5c44;
+        }
+        
+        .link a {
+            color: #e8723a;
+            text-decoration: none;
+            font-weight: 500;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="card">
+        <div class="logo">🐾</div>
+        <h1>PawTrack</h1>
+        <p>Pet Care & Vaccination Tracker</p>
+        {% with messages = get_flashed_messages() %} {% if messages %}
+        <div class="alert">{{ messages[0] }}</div>
+        {% endif %} {% endwith %}
+        <form method="POST">
+            <label>Username</label>
+            <input type="text" name="username" placeholder="Enter your username" required>
+            <label>Password</label>
+            <input type="password" name="password" placeholder="Enter your password" required>
+            <button type="submit">Login</button>
+        </form>
+        <div class="link">Don't have an account? <a href="/register">Register here</a></div>
+    </div>
+</body>
+
+</html>

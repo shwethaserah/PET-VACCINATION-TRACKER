@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PawTrack — My Pets</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+         :root {
+            --cream: #fdf6ec;
+            --brown: #3d2b1f;
+            --orange: #e8723a;
+            --shadow: 0 4px 24px rgba(61, 43, 31, 0.10);
+        }
+        
+        body {
+            background: var(--cream);
+            font-family: 'DM Sans', sans-serif;
+            color: var(--brown);
+        }
+        
+        nav {
+            background: var(--brown);
+            color: white;
+            padding: 1.2rem 2.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .nav-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+        }
+        
+        .nav-links a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            margin-left: 1.5rem;
+            font-size: 0.95rem;
+        }
+        
+        .nav-links a:hover {
+            color: var(--orange);
+        }
+        
+        main {
+            max-width: 1000px;
+            margin: 2.5rem auto;
+            padding: 0 2rem;
+        }
+        
+        h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            margin-bottom: 2.5rem;
+        }
+        
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+        
+        label {
+            font-size: 0.8rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--orange);
+            display: block;
+            margin-bottom: 0.3rem;
+        }
+        
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 2px solid #f0e6d8;
+            border-radius: 10px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.95rem;
+            color: var(--brown);
+            background: #fff9f2;
+            outline: none;
+            transition: border 0.2s;
+        }
+        
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: var(--orange);
+        }
+        
+        .form-group {
+            margin-bottom: 0.5rem;
+        }
+        
+        .full {
+            grid-column: span 2;
+        }
+        
+        button[type="submit"] {
+            margin-top: 1rem;
+            grid-column: span 2;
+            background: var(--orange);
+            color: white;
+            border: none;
+            padding: 0.9rem 2rem;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-family: 'DM Sans', sans-serif;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        
+        button[type="submit"]:hover {
+            background: #cf5e2a;
+        }
+        
+        .pets-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .pet-card {
+            background: white;
+            border-radius: 18px;
+            padding: 1.8rem;
+            box-shadow: var(--shadow);
+            position: relative;
+            transition: transform 0.2s;
+        }
+        
+        .pet-card:hover {
+            transform: translateY(-4px);
+        }
+        
+        .pet-icon {
+            font-size: 2.5rem;
+            margin-bottom: 0.8rem;
+        }
+        
+        .pet-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            margin-bottom: 0.3rem;
+        }
+        
+        .pet-type {
+            display: inline-block;
+            background: #fde8d8;
+            color: var(--orange);
+            padding: 0.2rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            margin-bottom: 1rem;
+        }
+        
+        .pet-info {
+            font-size: 0.9rem;
+            color: #7a5c44;
+            line-height: 1.9;
+        }
+        
+        .card-actions {
+            margin-top: 1rem;
+            display: flex;
+            gap: 0.5rem;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 0.85rem;
+        }
+        
+        .btn-vac {
+            background: #e8f5e9;
+            color: #2e7d32;
+        }
+        
+        .btn-del {
+            background: #fde8d8;
+            color: var(--orange);
+        }
+        
+        .empty {
+            text-align: center;
+            padding: 3rem;
+            color: #b0957e;
+            background: white;
+            border-radius: 20px;
+        }
+    </style>
+</head>
+
+<body>
+    <nav>
+        <div class="nav-logo">🐾 PawTrack</div>
+        <div class="nav-links">
+            <a href="/">Dashboard</a>
+            <a href="/pets">My Pets</a>
+            <a href="/logout">Logout</a>
+        </div>
+    </nav>
+    <main>
+        <h2>Add a New Pet</h2>
+        <div class="form-card">
+            <form action="/add_pet" method="POST">
+                <div class="form-grid">
+                    <div class="form-group"><label>Pet Name</label><input type="text" name="name" placeholder="e.g. Buddy" required></div>
+                    <div class="form-group"><label>Pet Type</label>
+                        <select name="type" required>
+                        <option value="">Select...</option>
+                        <option value="Dog">🐶 Dog</option>
+                        <option value="Cat">🐱 Cat</option>
+                        <option value="Bird">🐦 Bird</option>
+                        <option value="Rabbit">🐰 Rabbit</option>
+                        <option value="Fish">🐟 Fish</option>
+                        <option value="Other">🐾 Other</option>
+                    </select>
+                    </div>
+                    <div class="form-group"><label>Breed</label><input type="text" name="breed" placeholder="e.g. Golden Retriever"></div>
+                    <div class="form-group"><label>Age (years)</label><input type="number" name="age" placeholder="e.g. 3" min="0"></div>
+                    <div class="form-group"><label>Weight (kg)</label><input type="text" name="weight" placeholder="e.g. 12.5"></div>
+                    <div class="form-group"><label>Owner Name</label><input type="text" name="owner" placeholder="e.g. John Smith" required></div>
+                    <div class="form-group full"><label>Medical Notes</label><textarea name="notes" rows="2" placeholder="Any health notes..."></textarea></div>
+                    <button type="submit">Add Pet 🐾</button>
+                </div>
+            </form>
+        </div>
+
+        <h2>My Pets ({{ pets|length }})</h2>
+        {% if pets %}
+        <div class="pets-grid">
+            {% for pet in pets %}
+            <div class="pet-card">
+                <div class="pet-icon">
+                    {% if pet.type == 'Dog' %}🐶 {% elif pet.type == 'Cat' %}🐱 {% elif pet.type == 'Bird' %}🐦 {% elif pet.type == 'Rabbit' %}🐰 {% elif pet.type == 'Fish' %}🐟 {% else %}🐾{% endif %}
+                </div>
+                <h3>{{ pet.name }}</h3>
+                <span class="pet-type">{{ pet.type }}</span>
+                <div class="pet-info">
+                    🦴 Breed: {{ pet.breed or 'Unknown' }}<br> 🎂 Age: {{ pet.age or '?' }} years<br> ⚖️ Weight: {{ pet.weight or '?' }} kg<br> 👤 Owner: {{ pet.owner }}<br> 💉 Vaccinations: {{ pet.vaccinations|length }}
+                </div>
+                <div class="card-actions">
+                    <a href="/vaccinations/{{ pet.id }}" class="btn btn-vac">💉 Vaccinations</a>
+                    <a href="/delete_pet/{{ pet.id }}" class="btn btn-del" onclick="return confirm('Remove {{ pet.name }}?')">🗑 Delete</a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="empty">🐾 No pets yet. Add your first pet above!</div>
+        {% endif %}
+    </main>
+</body>
+
+</html>
